@@ -46,7 +46,7 @@ jobs:
 
       - name: Install Nix
         # flakes on, and the job's token for GitHub fetches
-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
 
       # the formatter's verdict (nixfmt, shfmt, just's own) as `nix fmt` gives it: --ci formats,
       # and fails if that changed a file, as the flake's `format` check fails
