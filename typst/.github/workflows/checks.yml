@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Nix
-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
 
       - name: Install the flake's tools
         run: .github/install-tools.sh
@@ -92,7 +92,7 @@ jobs:
           executable-name: typst-${{ steps.manifest.outputs.compiler }}
 
       - name: Install Nix
-        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
 
       # `just floor` reads typst.toml with the flake's Typst (`typst eval`), which renders the
       # bundle's thumbnail too
