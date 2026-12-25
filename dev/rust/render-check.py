@@ -73,7 +73,7 @@ def starter_code(check: Check) -> None:
 
     def fn_body(rel: str) -> str:
         text = check.texts[rel]
-        return re.sub(r"\s+", " ", text[text.index("#[must_use]") :]).strip()
+        return re.sub(r"\s+", " ", text[text.index("#[must_use") :]).strip()
 
     core, single = "crates/{{project-name}}-core/src/lib.rs", "src/lib.rs"
     if core not in check.texts or single not in check.texts:
