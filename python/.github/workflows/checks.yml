@@ -1,4 +1,4 @@
-# The lock (current, `--locked`) and the dev group's checks (ruff, basedpyright, ty advisory,
+# The lock (current, `--locked`) and the dev group's checks (ruff, basedpyright, ty,
 # vulture, pytest with its coverage gate) on every Python .python-versions lists, through uv: the
 # versions read from the file at run time, so it stays the one place they are named; then mutmut,
 # once, in the dev shell (`just mutation`). nix.yml runs the tests and basedpyright against the
@@ -76,9 +76,7 @@ jobs:
           PYTHON_VERSION: ${{ matrix.python-version }}
         run: uv run --no-sync basedpyright --pythonversion "$PYTHON_VERSION"
 
-      - name: Types (ty, advisory)
-        # never failing the build until ty is stable (its own README: pre-release)
-        continue-on-error: true
+      - name: Types (ty)
         env:
           PYTHON_VERSION: ${{ matrix.python-version }}
         run: uv run --no-sync ty check --python-version "$PYTHON_VERSION" --output-format=github

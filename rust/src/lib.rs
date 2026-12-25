@@ -33,7 +33,7 @@
 /// assert_eq!(saturating_total(2, 3), 5);
 /// assert_eq!(saturating_total(u64::MAX, 1), u64::MAX);
 /// ```
-#[must_use]
+#[must_use = "it computes the total, and does nothing else"]
 pub const fn saturating_total(left: u64, right: u64) -> u64 {
     left.saturating_add(right)
 }

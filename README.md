@@ -41,7 +41,8 @@ to answer them all non-interactively.
 - A Nix flake: the development shell, `nix fmt`, the checks as derivations.
 - The workflows audited by zizmor, offline; the links checked by lychee (`just links`: the local
   ones in `just checks`, every one monthly); python's and rust's code mutated against its tests
-  (`just mutation`: mutmut; `just mutants`: cargo-mutants), each surviving mutant a failure.
+  (`just mutation`: mutmut; `just mutants`: cargo-mutants), each surviving mutant a failure;
+  every line covered by the tests (python's `fail_under`, rust's `just coverage`: cargo-llvm-cov).
 - Optionally, a `CITATION.cff` (GitHub's "Cite this repository", Zenodo's archive), held to its
   schema by the flake.
 - dprint for the Markdown and TOML, an `.editorconfig` for the shell, and the community documents:

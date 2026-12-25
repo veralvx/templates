@@ -3,5 +3,5 @@
 # on stable, nix.yml's on this one -- the two catch different things.
 [toolchain]
 channel = "{{msrv}}"
-components = ["clippy", "rustfmt"]
+components = ["clippy", "llvm-tools", "rustfmt"]
 profile = "minimal"

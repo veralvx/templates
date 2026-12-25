@@ -38,14 +38,17 @@ or, installed yourself:
   scan.
 - **[cargo-mutants](https://mutants.rs/)** (`cargo install cargo-mutants`), for
   the mutation tests (`just mutants`).
+- **[cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov)** (`cargo
+  install cargo-llvm-cov`), for the coverage (`just coverage`), with the
+  toolchain's `llvm-tools` component, which `rust-toolchain.toml` names.
 - **[git-cliff](https://git-cliff.org/)**, for maintainers: `just changelog`
   and `just release` write the changelog with it.
 - **[Nix](https://nixos.org)** for the last of `just checks`, the flake's
   formatter and checks (`just nix`).
 
-The nightly Miri toolchain, cargo-audit and cargo-mutants are easy to miss:
-without them `just checks` fails on tooling rather than on anything wrong with
-your change.
+The nightly Miri toolchain, cargo-audit, cargo-mutants and cargo-llvm-cov are
+easy to miss: without them `just checks` fails on tooling rather than on
+anything wrong with your change.
 
 ## Setup
 
@@ -93,6 +96,10 @@ with `#[expect(lint, reason = "...")]` explaining why the lint is wrong there.
   what a downstream dependent sees. Anything you intend to publish should be
   reachable from there.
 {% endif -%}
+- **Coverage:** every line of the code run by the tests (`just coverage`,
+  cargo-llvm-cov; lines, as stable Rust measures no branches), the binary's
+  `main` aside, which no test runs. Code a test cannot reach is questioned
+  before it is excluded.
 - **Mutations:** `just mutants` changes the code a mutant at a time
   (cargo-mutants) and fails on each one the tests do not catch -- a test
   missing, or a change that keeps the behaviour, which `.cargo/mutants.toml`
@@ -112,20 +119,20 @@ with `#[expect(lint, reason = "...")]` explaining why the lint is wrong there.
 just checks
 ```
 
-That runs fifteen recipes in order: `cargo check`, the test suite, the mutation
-tests (cargo-mutants), Miri, `cargo clippy` with warnings denied,
-`cargo fmt --check`, a docs build with warnings denied, the shell
-(`just shell-check`), the workflows (actionlint, then zizmor's audit), the local
-links (`just links --offline`), `dprint check`, `cog check`, `cargo audit`, and
-last the flake (`just nix`: `nix fmt -- --ci`, every system evaluated, this
-one's checks built) -- the set the workflows under `.github/workflows/` run,
-here on the toolchain `rust-toolchain.toml` pins (Miri on nightly). CI's Rust
-jobs (check, test, clippy, fmt, docs) run on the latest stable, where a lint
-newer than the MSRV can still fire; the pinned toolchain runs there in the MSRV
-job (check, test), the mutants job and in `nix.yml`, the flake's formatter and
-checks -- clippy, rustfmt, rustdoc and the tests, the format, the shell, the
-workflows, the local links and the citation, if any, in the Nix sandbox -- which
-`just nix` runs locally.
+That runs sixteen recipes in order: `cargo check`, the test suite, the mutation
+tests (cargo-mutants), the line coverage (cargo-llvm-cov), Miri, `cargo clippy`
+with warnings denied, `cargo fmt --check`, a docs build with warnings denied,
+the shell (`just shell-check`), the workflows (actionlint, then zizmor's audit),
+the local links (`just links --offline`), `dprint check`, `cog check`,
+`cargo audit`, and last the flake (`just nix`: `nix fmt -- --ci`, every system
+evaluated, this one's checks built) -- the set the workflows under
+`.github/workflows/` run, here on the toolchain `rust-toolchain.toml` pins (Miri
+on nightly). CI's Rust jobs (check, test, clippy, fmt, docs) run on the latest
+stable, where a lint newer than the MSRV can still fire; the pinned toolchain
+runs there in the MSRV job (check, test), the mutants and coverage jobs and in
+`nix.yml`, the flake's formatter and checks -- clippy, rustfmt, rustdoc and the
+tests, the format, the shell, the workflows, the local links and the citation,
+if any, in the Nix sandbox -- which `just nix` runs locally.
 
 `just fmt` writes what the format checks ask for: rustfmt's, shfmt's, the
 justfile's, dprint's, and last `nix fmt`'s (without Nix, it stops there).
@@ -215,7 +222,7 @@ Then, in whichever order suits you:
 - Run `just checks` once to confirm your toolchain is complete: a step that
   stops on a missing command names it -- `just`, `jq`, `shellcheck`, `shfmt`,
   `actionlint`, `zizmor`, `lychee`, `dprint`, `cog`, `cargo-audit`,
-  `cargo-mutants`, the nightly Miri component or, last, Nix
+  `cargo-mutants`, `cargo-llvm-cov`, the nightly Miri component or, last, Nix
   ([Prerequisites](#prerequisites) lists them; `nix develop` has the rest).
 - `just install-hooks`, if you want git to run the quick checks before each
   commit and push ([Setup](#setup)).

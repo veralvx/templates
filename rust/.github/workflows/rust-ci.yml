@@ -1,4 +1,4 @@
-name: Rust CI (check, test, clippy, fmt, docs, miri, mutants)
+name: Rust CI (check, test, clippy, fmt, docs, miri, mutants, coverage)
 
 # No job names the project: what one needs to know of it, it reads at run
 # time, as the MSRV job does below.
@@ -6,10 +6,10 @@ name: Rust CI (check, test, clippy, fmt, docs, miri, mutants)
 # Toolchains: rust-toolchain.toml pins the MSRV, and rustup obeys that file
 # over the default a toolchain action sets -- so the jobs meant for the
 # latest stable say so with RUSTUP_TOOLCHAIN (which outranks the file), and
-# the MSRV job builds with the pinned toolchain, as the mutants job does in
-# the flake's dev shell. Actions are pinned to commits (Dependabot moves
-# them); dtolnay/rust-toolchain is pinned to a commit of its master branch and
-# told the toolchain.
+# the MSRV job builds with the pinned toolchain, as the mutants and coverage
+# jobs do in the flake's dev shell. Actions are pinned to commits (Dependabot
+# moves them); dtolnay/rust-toolchain is pinned to a commit of its master
+# branch and told the toolchain.
 
 on:
   push:
@@ -163,6 +163,22 @@ jobs:
 
       - name: just mutants
         run: nix develop --command just mutants
+
+  # cargo-llvm-cov in the dev shell, as `just checks` runs it: the toolchain rust-toolchain.toml
+  # pins, its llvm-tools with it
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: just coverage
+        run: nix develop --command just coverage
 
   clippy:
     name: Clippy (${{ matrix.features }})

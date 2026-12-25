@@ -249,6 +249,20 @@ from a tag; what changed since is this repository's history. Also run here:
   for every kind, its flake's checks built (the citation's cffconvert, the
   links' and zizmor's among them).
 
+- **cargo-llvm-cov**, added here: `just coverage` (cargo-llvm-cov 0.9.4, the
+  toolchain's llvm-tools from rust-toolchain.toml) runs every line of the
+  starter library (10 of 10) in `lib` and `workspace`, and fails at 76.92% once
+  an untested function is added; a `bin` alone leaves no line to measure, the
+  binary's `main` aside, and passes, saying so. nixpkgs' 0.9.4 fails its own
+  test `issue520` (cargo's build-directory layout moved under it), so the cache
+  has none: the dev shell skips that test while nixpkgs carries 0.9.4.
+
+- **dist held at 0.33.1**: nixpkgs' 0.34.0 writes `uses: $/.github/workflows/publish-crates.yml`
+  (upstream's template, its main's and its snapshot tests alike), which actionlint and GitHub
+  refuse, and release.yml's `dist plan` refuses the line corrected. The flake builds 0.33.1 from
+  source while nixpkgs carries 0.34.0; `dist init` with it writes `./`, and actionlint, zizmor and
+  `just pins-update` pass in a generated workspace.
+
 ### In rust-template, before the move
 
 The template was driven end to end with the real tooling, not reasoned about.
