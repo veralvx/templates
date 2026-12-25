@@ -87,6 +87,7 @@ include = ["/src", "/tests", "/CHANGELOG.md"]
 dev = [
     "basedpyright==1.40.2",
     "coverage==7.18.0", # pytest-cov's, else floating: the coverage gate is its verdict
+    "hypothesis==6.168.1",
     "mutmut==3.10.0",
 {%- if project_kind == "workspace" %}
     "packaging==26.3", # tests/test_workspace.py reads the members' requirements with it

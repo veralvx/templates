@@ -12,7 +12,8 @@ nixpkgs' Python {{python_min}} (its own downloads off) -- or, installed yourself
 
 - **[uv](https://docs.astral.sh/uv/)**: `pyproject.toml`'s `required-version`,
   which writes and checks the lock. `uv sync --locked` then installs the dev group -- ruff,
-  basedpyright, ty, vulture, pytest and its plugins, mutmut -- at the pinned versions.
+  basedpyright, ty, vulture, pytest and its plugins, Hypothesis, mutmut -- at the pinned
+  versions.
 - **[just](https://github.com/casey/just)** -- the command runner the automation is written in.
 - **[ShellCheck](https://www.shellcheck.net/)**, **[shfmt](https://github.com/mvdan/sh)** and
   **[jq](https://jqlang.org/)** -- the shell's linter and formatter (its style is
@@ -62,6 +63,8 @@ contributions alike.
   tests.
 - **Regressions:** if you are fixing a bug, include a test that reproduces the previous failure
   state.
+- **Properties:** what holds for every input is a [Hypothesis](https://hypothesis.readthedocs.io/)
+  test (`@given`), beside the examples a reader learns the code from.
 - **Coverage:** every line and branch (`fail_under = 100`). Code a test cannot reach is
   questioned before it is excluded.
 {%- if project_kind == "workspace" %}

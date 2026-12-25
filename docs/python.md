@@ -191,8 +191,8 @@ cliff.toml, cog.toml  git-cliff changelogs, cocogitto's commit checks
 dprint.json           Markdown and TOML formatting, its plugins pinned (`just dprint-update`)
 lychee.toml           the link check's settings (`just links`): the project's own pages left out
 CITATION.cff          the citation, with `citation`
-src/, tests/          starter code: typed, documented, every line and branch tested, every
-                      mutant killed (`just mutation`: mutmut)
+src/, tests/          starter code: typed, documented, every line and branch tested (its
+                      properties by Hypothesis), every mutant killed (`just mutation`: mutmut)
                       (a workspace puts these under packages/<name>/ and packages/<name>-core/)
 AGENTS.md             the lint and type policy, and what to do when a rule fires
 README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT

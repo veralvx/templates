@@ -1,4 +1,6 @@
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from {{crate_name}} import greeting
 
@@ -14,3 +16,13 @@ from {{crate_name}} import greeting
 )
 def test_greeting(name: str, expected: str) -> None:
     assert greeting(name) == expected
+
+
+@given(st.text())
+def test_greeting_ignores_surrounding_whitespace(name: str) -> None:
+    assert greeting(f" \t{name}\n ") == greeting(name)
+
+
+@given(st.text().filter(str.strip))
+def test_greeting_names_whoever_is_named(name: str) -> None:
+    assert greeting(name) == f"Hello, {name.strip()}!"
