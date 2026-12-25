@@ -36,12 +36,13 @@ in its own flake's dev shell.
 
 ## render-check
 
-`just render-check python` installs `dev/requirements.txt` into `.venv` (Python 3.11+, for tomllib)
-and runs `dev/python/render-check.py`, which renders every templated file for all 432 combinations
-of `project_kind` (with the image or without; a lib with it unasked, or given anyway) × `license` ×
-`python_min` × empty-or-present email and keywords × the citation (none, every value, the family
-names alone), then checks that nothing is left unexpanded and that the result parses as TOML, YAML,
-JSON and -- with `nix-instantiate` on `PATH` -- Nix. It also guards what fails silently otherwise:
+`just render-check python` installs `dev/requirements.txt` into `.venv` (Python 3.12+, python-liquid
+3's) and runs `dev/python/render-check.py`, which renders every templated file for all 432
+combinations of `project_kind` (with the image or without; a lib with it unasked, or given anyway) ×
+`license` × `python_min` × empty-or-present email and keywords × the citation (none, every value,
+the family names alone), then checks that nothing is left unexpanded and that the result parses as
+TOML, YAML, JSON and -- with `nix-instantiate` on `PATH` -- Nix. It also guards what fails silently
+otherwise:
 
 - **Every referenced variable is declared.** cargo-generate renders an unknown variable as an
   empty string, and a file it cannot render at all as it stands, without a word (0.25,

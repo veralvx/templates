@@ -42,9 +42,9 @@ repository's own checks:
 ## render-check
 
 `just render-check rust` installs `dev/requirements.txt` into `.venv` (Python
-3.11+, for tomllib) and runs `dev/rust/render-check.py`, which renders every
-templated file for all 144 combinations of `project_kind` × the image (asked of
-a layout with a binary; a `lib` given it unasked or not) × `license` ×
+3.12+, python-liquid 3's) and runs `dev/rust/render-check.py`, which renders
+every templated file for all 144 combinations of `project_kind` × the image
+(asked of a layout with a binary; a `lib` given it unasked or not) × `license` ×
 empty-or-present email × the citation (none, every value, the family names
 alone), then checks that nothing is left unexpanded, that the result still
 parses as TOML/YAML/JSON -- and as Nix, when `nix-instantiate` is on `PATH` --
