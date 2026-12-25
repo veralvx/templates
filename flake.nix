@@ -23,7 +23,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     package-check = {
-      url = "github:typst/package-check/v0.7.0";
+      url = "github:typst/package-check/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

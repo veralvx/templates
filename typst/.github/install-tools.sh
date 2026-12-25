@@ -9,7 +9,7 @@
 set -euo pipefail
 
 root="$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-# the input's tag, as flake.lock holds it (`v0.7.0`); the image's is its version alone
+# the input's tag, as flake.lock holds it (`v0.8.0`); the image's is its version alone
 tag="$(jq --raw-output '.nodes[.nodes[.root].inputs["package-check"]].original.ref // empty' "$root/flake.lock")"
 if [[ ! $tag =~ ^v?[0-9]+(\.[0-9]+)*$ ]]; then
   echo "error: flake.lock's package-check input names no version tag (read: '$tag'): typst-package-check's image is that tag's" >&2
