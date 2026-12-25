@@ -24,7 +24,7 @@
     # the unstable channel: Typst releases reach it within days; a release channel's lags behind
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     package-check = {
-      url = "github:typst/package-check/v0.7.0";
+      url = "github:typst/package-check/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -215,7 +215,7 @@ nixpkgs they were taken from.
 
 ### The CI workflows
 
-- `checks.yml` -- the lock, ruff (lint and format), basedpyright, ty (advisory), vulture, and
+- `checks.yml` -- the lock, ruff (lint and format), basedpyright, ty, vulture, and
   pytest with its coverage gate, on every Python `.python-versions` lists; then mutmut, once, in
   the dev shell (`just mutation`): a mutant no test kills fails it.
 - `nix.yml` -- `nix fmt -- --ci` (nixfmt, shfmt and just's own, through treefmt: it formats, and

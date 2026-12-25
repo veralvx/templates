@@ -36,10 +36,10 @@ lint:
 [doc("format-check and lint")]
 ruff-checks: format-check lint
 
-[doc("Types: basedpyright blocks; ty is advisory, its failure ignored")]
+[doc("Types: basedpyright, then ty")]
 static:
     uv run --locked basedpyright
-    -uv run --locked ty check
+    uv run --locked ty check
 
 [doc("Dead code")]
 vulture:

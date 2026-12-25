@@ -176,6 +176,11 @@ this repository's history. Also run here:
   flake's `citation` check (cffconvert) passes on the answers' citation. `just smoke python` passes
   for every kind, with Nix (the flake's checks built), its citation answered.
 
+- **ty blocking**: with ty 1.5.0, its first release that calls itself stable
+  (PyPI's `Development Status :: 5 - Production/Stable`), `just static` and
+  checks.yml fail on its findings, as they waited to; the starter code of every
+  kind passes it.
+
 ### In python-template, before the move
 
 The template was driven end to end with the real tools, not reasoned about. With **cargo-generate**, **uv** and the dev group's pins (ruff, basedpyright, ty,

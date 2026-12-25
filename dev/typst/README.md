@@ -164,6 +164,11 @@ branch and from a tag; what changed since is this repository's history. Also run
   passes for both kinds, and `just nix` in each (8 flake checks, the citation's cffconvert and the
   links' among them).
 
+- **typst-package-check v0.8.0**, the version typst/packages' own lint.yml
+  runs: the flake's input at that tag builds, and `just smoke typst` and `just
+  nix` pass for both kinds; its image, `ghcr.io/typst/package-check:0.8.0`,
+  exists for CI's `install-tools.sh`.
+
 ### In typst-template, before the move
 
 The template was driven end to end with the real tools, not reasoned about. With **cargo-generate**, **typst**, **tytanic**, **typstyle**, **tinymist**,

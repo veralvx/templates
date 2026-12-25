@@ -3,7 +3,7 @@
 # tools `just checks` and `just release` run, and CI's checks as derivations.
 #
 #   nix develop          the shell: the toolchain, just, dprint, cog, git-cliff, cargo-audit,
-#                        cargo-mutants, zizmor, lychee...
+#                        cargo-mutants, cargo-llvm-cov, zizmor, lychee...
 #   nix develop .#miri   nightly with Miri (`just miri` enters it on its own)
 #   nix fmt              nixfmt, shfmt (as .editorconfig says) and just's own, through
 #                        treefmt; `nix fmt -- --ci` (`just nix`) formats, and fails if that
@@ -93,6 +93,37 @@
         let
           rust-bin = rust-overlay.lib.mkRustBin { } pkgs;
           toolchain = rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+          # `just coverage`'s. nixpkgs' 0.9.4 fails its own test issue520, which expects a cargo
+          # build directory its cargo no longer lays out, so the binary cache has none: that test
+          # skipped while nixpkgs carries 0.9.4 -- a later version is nixpkgs' own, cached
+          cargo-llvm-cov =
+            if pkgs.cargo-llvm-cov.version == "0.9.4" then
+              pkgs.cargo-llvm-cov.overrideAttrs (old: {
+                checkFlags = (old.checkFlags or [ ]) ++ [ "--skip=issue520" ];
+              })
+            else
+              pkgs.cargo-llvm-cov;
+          # The shell's dist, which cargo-dist-version follows. nixpkgs' 0.34.0 writes a user job's
+          # call as `uses: $/.github/workflows/...` (upstream's template, its main's too), which
+          # GitHub refuses, and release.yml's `dist plan` refuses a corrected file: 0.33.1, the last
+          # to write `./`, while nixpkgs carries 0.34.0
+          cargo-dist =
+            if pkgs.cargo-dist.version == "0.34.0" then
+              pkgs.cargo-dist.overrideAttrs (
+                finalAttrs: old: {
+                  version = "0.33.1";
+                  src = old.src.override {
+                    tag = "v0.33.1";
+                    hash = "sha256-x42riJdBbh2BgoT9A/lqapXx8WJWves0jUHTcuMlk30=";
+                  };
+                  cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+                    inherit (finalAttrs) src;
+                    hash = "sha256-g5g6sOxHZCB8unb1+AD0r2c8M2zGAl0tf5y5R06OJ+o=";
+                  };
+                }
+              )
+            else
+              pkgs.cargo-dist;
           rustPlatform = pkgs.makeRustPlatform {
             cargo = toolchain;
             rustc = toolchain;
@@ -304,19 +335,19 @@
                   touch $out
                 '';
 {%- if project_kind != "lib" %}
-            # dist-workspace.toml's cargo-dist-version is the shell's dist, nixpkgs' at flake.lock:
+            # dist-workspace.toml's cargo-dist-version is the shell's dist (nixpkgs' at flake.lock):
             # `dist init` writes release.yml for the dist it runs, so a moved one moves both (`just
             # pins-update`)
             pins =
               let
                 pinned = (lib.importTOML ./dist-workspace.toml).dist.cargo-dist-version;
-                dist = pkgs.cargo-dist.version;
+                dist = cargo-dist.version;
               in
               pkgs.runCommand "pins"
                 {
                   # read by `just pins-update`: the dist to run `dist init` with
                   inherit dist;
-                  stale = lib.optionalString (pinned != dist) "cargo-dist-version: pinned ${pinned}, nixpkgs ${dist}";
+                  stale = lib.optionalString (pinned != dist) "cargo-dist-version: pinned ${pinned}, dist ${dist}";
                 }
                 ''
                   if [ -n "$stale" ]; then
@@ -355,13 +386,14 @@
                 pkgs.git-cliff
                 pkgs.cargo-audit
                 pkgs.cargo-mutants
+                cargo-llvm-cov
                 pkgs.shellcheck
                 pkgs.shfmt
                 pkgs.actionlint
                 pkgs.zizmor
                 pkgs.lychee
 {%- if project_kind != "lib" %}
-                pkgs.cargo-dist
+                cargo-dist
 {%- endif %}
                 pkgs.nixfmt
               ]

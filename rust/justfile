@@ -58,6 +58,26 @@ clippy:
 mutants:
     cargo mutants --workspace --all-features --cargo-arg=--locked
 
+# cargo-llvm-cov: every line of the code run by the tests, the binary's main (src/main.rs) aside:
+# no test runs the binary -- one that spawned it would fail under Miri, as .cargo/mutants.toml
+# says. Lines, as stable Rust measures no branches. The tests run once, then the report reads
+# them: a binary alone leaves no line to measure, which passes rather than read as 0%. Its
+# toolchain component, llvm-tools, is rust-toolchain.toml's.
+[doc("Line coverage (cargo-llvm-cov): every line of the code run by the tests, the binary's main aside")]
+coverage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    main='src/main\.rs$'
+    cargo llvm-cov --no-report --workspace --all-features --locked
+    # counted first, outside any `if`: a failing report stops the recipe instead of reading as none
+    lines="$(cargo llvm-cov report --json --summary-only --ignore-filename-regex "$main" \
+        | jq '.data[0].totals.lines.count')"
+    if [ "$lines" -eq 0 ]; then
+        echo "No line to measure but the binary's main: nothing to cover."
+        exit 0
+    fi
+    cargo llvm-cov report --ignore-filename-regex "$main" --fail-under-lines 100
+
 [doc("The code's format, checked (rustfmt)")]
 fmt-check:
     cargo fmt --all -- --check
@@ -322,6 +342,7 @@ checks:
     just cargo-check
     just test
     just mutants
+    just coverage
     just miri
     just clippy
     just fmt-check
