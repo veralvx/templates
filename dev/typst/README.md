@@ -38,8 +38,8 @@ first run compiles typst-package-check, which nixpkgs does not carry.
 
 ## render-check
 
-`just render-check typst` installs `dev/requirements.txt` into `.venv` (Python 3.11+, for tomllib)
-and runs `dev/typst/render-check.py`, which renders every templated file for 96 combinations of
+`just render-check typst` installs `dev/requirements.txt` into `.venv` (Python 3.12+, python-liquid
+3's) and runs `dev/typst/render-check.py`, which renders every templated file for 96 combinations of
 `project_kind` × `license` × categories (a package's none or two, a template's one or three) ×
 email, keywords and disciplines (empty or present) × the citation (none, every value, the family
 names alone), then checks that nothing is left unexpanded and that the result parses as TOML, YAML,

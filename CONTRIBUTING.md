@@ -10,8 +10,9 @@ its own flake's -- or, installed yourself:
 
 - **[cargo-generate](https://cargo-generate.github.io/cargo-generate/)** 0.25 or later, which the
   templates are for (`just generate`, `just smoke`, and `just lock-update` for python and rust).
-- **Python** 3.11 or later, for `just render-check` (it installs `dev/requirements.txt` into
-  `.venv`), `just sync`, `just generate` and `just lock-update`.
+- **Python** 3.12 or later for `just render-check` (it installs `dev/requirements.txt`,
+  python-liquid 3's, into `.venv`); 3.11 or later for `just sync`, `just generate` and
+  `just lock-update`.
 - **[just](https://github.com/casey/just)** and **[jq](https://jqlang.org/)** -- the automation,
   and what it reads JSON with.
 - **[ShellCheck](https://www.shellcheck.net/)** and **[shfmt](https://github.com/mvdan/sh)** --

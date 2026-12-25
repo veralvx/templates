@@ -315,7 +315,7 @@ class Check:
 
     def render(self, rel: str, vars_: Mapping[str, object]) -> str:
         """A templated file rendered with `vars_`, a case_vars."""
-        return self.env.from_string(normalise(self.texts[rel])).render(**vars_)
+        return self.env.parse(normalise(self.texts[rel])).render(vars_)
 
     def licence_copies(self, members: Iterable[str]) -> None:
         """Each member folder holds the root's licence texts, byte for byte (a workspace member's
