@@ -123,12 +123,12 @@ Run `just checks`: the checks CI runs, on the toolchain `rust-toolchain.toml`
 pins (Miri on nightly), the flake's last. CI's Rust jobs (check, test, clippy,
 fmt, docs) run on the latest stable, where a lint newer than the MSRV can still
 fire; the pinned toolchain runs there in the MSRV job (check, test), the mutants
-job (cargo-mutants: every mutant of the code caught by the tests) and in
-`nix.yml`, the flake's formatter and checks -- clippy, rustfmt, rustdoc and the
-tests, the format, the shell, the workflows (actionlint, zizmor), the local
-links and the citation, if any, in the Nix sandbox -- which `just nix` runs too.
-Reporting "done" on a change that has not passed them is the one thing that
-wastes the most time here.
+job (cargo-mutants: every mutant of the code caught by the tests), the coverage
+job (cargo-llvm-cov: every line of it run by them) and in `nix.yml`, the flake's
+formatter and checks -- clippy, rustfmt, rustdoc and the tests, the format, the
+shell, the workflows (actionlint, zizmor), the local links and the citation, if
+any, in the Nix sandbox -- which `just nix` runs too. Reporting "done" on a
+change that has not passed them is the one thing that wastes the most time here.
 
 If a check fails for reasons unrelated to your change, say so explicitly rather
 than working around it -- a broken check that everyone routes around stops

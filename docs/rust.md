@@ -218,7 +218,7 @@ the floor; the floor's toolchain itself has not been re-run since it moved to
 Cargo.toml            strict lint policy, release profile, crates.io metadata
 Cargo.lock            committed, so CI's --locked builds work from commit one
 clippy.toml           test code exempted from the panic-family lints
-rust-toolchain.toml   pinned to the MSRV
+rust-toolchain.toml   pinned to the MSRV, with clippy, rustfmt and llvm-tools
 rustfmt.toml          edition 2024, 100 columns
 dprint.json           Markdown + TOML formatting, its plugins pinned
                       (`just dprint-update`)
@@ -247,7 +247,8 @@ CITATION.cff          the citation, with `citation`
 .gitignore            target/, cargo-mutants' reports, lychee's cache,
                       Nix's result links, direnv
 src/, tests/          starter code that passes the lint set as-is, every
-                      mutant caught (`just mutants`: cargo-mutants)
+                      line covered (`just coverage`: cargo-llvm-cov) and
+                      every mutant caught (`just mutants`: cargo-mutants)
                       (a workspace puts these under crates/<name>/ and
                       crates/<name>-core/ instead)
 AGENTS.md             the lint policy, and what to do when a lint fires
@@ -288,8 +289,9 @@ with `#[expect(lint, reason = "...")]`.
 
 - `rust-ci.yml` -- check, test (including doctests), Miri, clippy with
   `-D warnings`, MSRV, `cargo fmt --check`, and a rustdoc build with warnings
-  denied; and cargo-mutants in the dev shell (`just mutants`), a mutant the
-  tests do not catch failing it. rustup obeys `rust-toolchain.toml` over a
+  denied; cargo-mutants in the dev shell (`just mutants`), a mutant the tests do
+  not catch failing it; and cargo-llvm-cov in the dev shell (`just coverage`), a
+  line they do not run failing it. rustup obeys `rust-toolchain.toml` over a
   toolchain action's default, so the stable jobs set `RUSTUP_TOOLCHAIN=stable`,
   which outranks the file; the MSRV job reads `rust-version` out of `Cargo.toml`
   at run time and fails if `rust-toolchain.toml` names another version.

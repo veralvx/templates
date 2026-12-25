@@ -3,7 +3,7 @@
 # tools `just checks` and `just release` run, and CI's checks as derivations.
 #
 #   nix develop          the shell: the toolchain, just, dprint, cog, git-cliff, cargo-audit,
-#                        cargo-mutants, zizmor, lychee...
+#                        cargo-mutants, cargo-llvm-cov, zizmor, lychee...
 #   nix develop .#miri   nightly with Miri (`just miri` enters it on its own)
 #   nix fmt              nixfmt, shfmt (as .editorconfig says) and just's own, through
 #                        treefmt; `nix fmt -- --ci` (`just nix`) formats, and fails if that
@@ -93,6 +93,16 @@
         let
           rust-bin = rust-overlay.lib.mkRustBin { } pkgs;
           toolchain = rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
+          # `just coverage`'s. nixpkgs' 0.9.4 fails its own test issue520, which expects a cargo
+          # build directory its cargo no longer lays out, so the binary cache has none: that test
+          # skipped while nixpkgs carries 0.9.4 -- a later version is nixpkgs' own, cached
+          cargo-llvm-cov =
+            if pkgs.cargo-llvm-cov.version == "0.9.4" then
+              pkgs.cargo-llvm-cov.overrideAttrs (old: {
+                checkFlags = (old.checkFlags or [ ]) ++ [ "--skip=issue520" ];
+              })
+            else
+              pkgs.cargo-llvm-cov;
           rustPlatform = pkgs.makeRustPlatform {
             cargo = toolchain;
             rustc = toolchain;
@@ -355,6 +365,7 @@
                 pkgs.git-cliff
                 pkgs.cargo-audit
                 pkgs.cargo-mutants
+                cargo-llvm-cov
                 pkgs.shellcheck
                 pkgs.shfmt
                 pkgs.actionlint
