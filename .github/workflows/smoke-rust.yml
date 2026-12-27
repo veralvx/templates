@@ -62,7 +62,7 @@ jobs:
         run: dev/install-cargo-generate.sh
 
       - name: Install Nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
       # the template's lock's, as a generated project's dev shell has it
       - name: Install dprint
@@ -178,7 +178,7 @@ jobs:
         run: dev/install-cargo-generate.sh
 
       - name: Install Nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
       # the project's recipes outside its dev shell, with that shell's tools: the
       # template's lock's versions -- the hooks' just, dprint, shellcheck, shfmt,
@@ -328,7 +328,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
       # the newest cargo-generate the template meets: its lock's (the floor
       # generates the other jobs' projects)
