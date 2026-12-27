@@ -5,7 +5,7 @@
 # compiled again (`uv pip compile --universal --python-version 3.12` of the first two, their pins
 # kept), which also drops a pin no longer needed.
 python-liquid==3.0.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 # python-liquid's
 babel==2.19.0
 markupsafe==3.0.4
