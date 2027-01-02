@@ -24,7 +24,7 @@ exists, a missing language tag on a code block.
 
 Code is formatted by typstyle, the shell scripts by shfmt (`.editorconfig` holds its style) -- both
 at the versions `flake.lock` locks -- the justfile by just, the Markdown and TOML by dprint, and the
-Nix by nixfmt, with no dead code (deadnix -L) and no nixf-diagnose finding: `just format` runs them
+Nix by nixfmt, with no dead code (deadnix) and no nixf-diagnose finding: `just format` runs them
 all, `nix fmt` all but dprint. A script is named `*.sh`, a git hook excepted: `.editorconfig` and
 `nix fmt` reach no other. The workflows pass actionlint and zizmor's audit, offline: a finding is
 fixed, or ignored on its line with the reason (`# zizmor: ignore[<audit>]`). Shell passes

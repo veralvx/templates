@@ -58,14 +58,14 @@ template's), `locks.yml` monthly.
 
 Shell is formatted by shfmt (`.editorconfig` holds its style) and passes ShellCheck -- a justfile
 script recipe included: `just shell-check` reads them out of `just --dump`, and refuses one that
-splices a value into its text (it takes arguments). The Nix is nixfmt's, with no dead code (deadnix
--L) and no nixf-diagnose finding, the justfiles just's own (`nix fmt` formats the three); the
-Markdown and TOML, dprint's; `just format` runs them all, over the templates' shell and justfiles
-too (their Markdown and TOML hold Liquid: a generated project formats its own). The workflows pass
-actionlint and zizmor's audit, offline (`just zizmor`): a finding is fixed, or ignored on its line
-with the reason (`# zizmor: ignore[<audit>]`). The links resolve (`just links`, lychee;
-`just checks` the local ones, offline). Actions are pinned to a full commit SHA, the version in a
-comment, as Dependabot keeps them (`just tool-versions-check` refuses a tag or a branch).
+splices a value into its text (it takes arguments). The Nix is nixfmt's, with no dead code (deadnix)
+and no nixf-diagnose finding, the justfiles just's own (`nix fmt` formats the three); the Markdown
+and TOML, dprint's; `just format` runs them all, over the templates' shell and justfiles too (their
+Markdown and TOML hold Liquid: a generated project formats its own). The workflows pass actionlint
+and zizmor's audit, offline (`just zizmor`): a finding is fixed, or ignored on its line with the
+reason (`# zizmor: ignore[<audit>]`). The links resolve (`just links`, lychee; `just checks` the
+local ones, offline). Actions are pinned to a full commit SHA, the version in a comment, as
+Dependabot keeps them (`just tool-versions-check` refuses a tag or a branch).
 
 ## 5. Comments: only what is essential
 
