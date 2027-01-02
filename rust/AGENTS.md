@@ -31,13 +31,14 @@ codebase.
 The shell is held as the code is: shfmt formats it (`.editorconfig` holds its
 style) and it passes ShellCheck -- a justfile script recipe included:
 `just shell-check` reads them out of `just --dump`, and refuses one that splices
-a value into its text (it takes arguments). The Nix is nixfmt's, the justfile
-just's own: `nix fmt` formats the Nix, the shell and the justfile; `just fmt`
-all of it, the code, the Markdown and the TOML too. A script is named `*.sh`, a
-git hook excepted: `.editorconfig` and `nix fmt` reach no other. The workflows
-pass actionlint and zizmor's audit, offline: a finding is fixed, or ignored on
-its line with the reason (`# zizmor: ignore[<audit>]`); dist's `release.yml`,
-which `dist plan` holds as `dist init` writes it, is left out.
+a value into its text (it takes arguments). The Nix is nixfmt's, with no dead
+code (deadnix -L) and no nixf-diagnose finding, the justfile just's own:
+`nix fmt` formats the Nix, the shell and the justfile; `just fmt` all of it, the
+code, the Markdown and the TOML too. A script is named `*.sh`, a git hook
+excepted: `.editorconfig` and `nix fmt` reach no other. The workflows pass
+actionlint and zizmor's audit, offline: a finding is fixed, or ignored on its
+line with the reason (`# zizmor: ignore[<audit>]`); dist's `release.yml`, which
+`dist plan` holds as `dist init` writes it, is left out.
 
 ## 2. Denied: anything that panics, aborts or silently truncates
 

@@ -91,10 +91,11 @@ included); actionlint over every workflow, the root's and each template's; `just
 audit of the same, offline, and of the root's Dependabot configuration: a template's, which can hold
 Liquid, is its generated project's to audit); `just links --offline` (the local links of the files
 git tracks but the template roots'); dprint over the root's Markdown and TOML (a template root's are
-a generated project's); `cog check`; and `just nix` -- `nix fmt -- --ci` (nixfmt, shfmt and just's
-own, through treefmt; it formats, and fails if that changed a file), every system evaluated and the
-flake's checks, which run the shell, actionlint, zizmor and the local links again in the sandbox.
-`links.yml` checks every link online, monthly.
+a generated project's); `cog check`; and `just nix` -- `nix fmt -- --ci` (nixfmt, then deadnix and
+nixf-diagnose, shfmt and just's own, through treefmt; it formats, and fails if that changed a file
+or a lint found something), every system evaluated and the flake's checks, which run the shell,
+actionlint, zizmor and the local links again in the sandbox. `links.yml` checks every link online,
+monthly.
 
 ## Creating a Pull Request
 
@@ -245,8 +246,8 @@ name is a lowercase letter, then lowercase letters, digits and hyphens, and not 
   is not there), and in `smoke.yml` the template's output of `changes`, its job, conditioned on
   that output (actionlint refuses an output that is not there), and its place among `smoke-gate`'s
   needs: the gate fails until the job is there and among them.
-- Its `flake.nix`, if it holds Liquid, among the root formatter's nixfmt excludes (`flake.nix`),
-  where `nix fmt` would fail on it.
+- Its `flake.nix`, if it holds Liquid, among the root formatter's Nix excludes (nixfmt's, deadnix's
+  and nixf-diagnose's, in `flake.nix`), where `nix fmt` would fail on it.
 
 Not refused, but expected: its `cargo-generate.toml` excluding its justfile, workflows and any other
 file with another `{{ }}` syntax (AGENTS.md, What cargo-generate does with a file); its name in

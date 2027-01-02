@@ -5,9 +5,9 @@
 #   nix develop          the shell: the toolchain, just, dprint, cog, git-cliff, cargo-audit,
 #                        cargo-mutants, cargo-llvm-cov, zizmor, lychee...
 #   nix develop .#miri   nightly with Miri (`just miri` enters it on its own)
-#   nix fmt              nixfmt, shfmt (as .editorconfig says) and just's own, through
-#                        treefmt; `nix fmt -- --ci` (`just nix`) formats, and fails if that
-#                        changed a file
+#   nix fmt              nixfmt (then deadnix and nixf-diagnose), shfmt (as .editorconfig
+#                        says) and just's own, through treefmt; `nix fmt -- --ci` (`just
+#                        nix`) formats, and fails if that changed a file or found a lint
 #   nix flake check      clippy, rustfmt, rustdoc and the tests, the format (`nix fmt`'s
 #                        verdict), the shell (`just shell-check`), the workflows
 #                        (actionlint, `just zizmor`), the local links (`just links
@@ -50,6 +50,9 @@
 {%- if project_kind == "workspace" %}
       inherit (manifest.workspace.package) version license repository;
       cargoPackage = (lib.importTOML ./crates/{{project-name}}/Cargo.toml).package;
+{%- elsif project_kind == "lib" %}
+      inherit (manifest.package) version;
+      cargoPackage = manifest.package;
 {%- else %}
       inherit (manifest.package) version license repository;
       cargoPackage = manifest.package;
@@ -103,6 +106,7 @@
               })
             else
               pkgs.cargo-llvm-cov;
+{%- if project_kind != "lib" %}
           # The shell's dist, which cargo-dist-version follows. nixpkgs' 0.34.0 writes a user job's
           # call as `uses: $/.github/workflows/...` (upstream's template, its main's too), which
           # GitHub refuses, and release.yml's `dist plan` refuses a corrected file: 0.33.1, the last
@@ -124,6 +128,7 @@
               )
             else
               pkgs.cargo-dist;
+{%- endif %}
           rustPlatform = pkgs.makeRustPlatform {
             cargo = toolchain;
             rustc = toolchain;
@@ -138,6 +143,24 @@
                 nixfmt = {
                   command = "nixfmt";
                   includes = [ "*.nix" ];
+                };
+                # after nixfmt (priority), on what it wrote: dead code (deadnix; -L leaves a
+                # lambda's pattern names, which a callPackage-style function takes used or not) and
+                # nixf's diagnostics (an undefined variable, an unused `with`...), each failing on a
+                # finding
+                deadnix = {
+                  command = "deadnix";
+                  options = [
+                    "--fail"
+                    "-L"
+                  ];
+                  includes = [ "*.nix" ];
+                  priority = 1;
+                };
+                nixf-diagnose = {
+                  command = "nixf-diagnose";
+                  includes = [ "*.nix" ];
+                  priority = 1;
                 };
                 shfmt = {
                   command = "shfmt";
@@ -160,6 +183,8 @@
             };
             runtimeInputs = [
               pkgs.nixfmt
+              pkgs.deadnix
+              pkgs.nixf-diagnose
               pkgs.shfmt
               pkgs.just
             ];
@@ -396,6 +421,8 @@
                 cargo-dist
 {%- endif %}
                 pkgs.nixfmt
+                pkgs.deadnix
+                pkgs.nixf-diagnose
               ]
               ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.valgrind ];
             };

@@ -15,6 +15,8 @@ pkgs.mkShell {
     pkgs.dprint
     pkgs.cocogitto
     pkgs.nixfmt
+    pkgs.deadnix
+    pkgs.nixf-diagnose
     pkgs.shellcheck
     pkgs.shfmt
     pkgs.actionlint

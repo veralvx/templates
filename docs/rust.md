@@ -306,14 +306,15 @@ with `#[expect(lint, reason = "...")]`.
 - `style-check-dprint.yml`, `style-check-cocogitto.yml` -- formatting and
   Conventional Commits: every commit (no tag needed), and a pull request's
   title, which a squash merge makes the commit.
-- `nix.yml` -- `nix fmt -- --ci` (nixfmt, shfmt and just's own, through treefmt:
-  it formats, and fails if that changed a file), then `nix flake check`: the
-  flake's clippy, rustfmt, rustdoc and test derivations built (the image too,
-  with it), the format, the shell (`just shell-check`: shellcheck and shfmt over
-  the scripts, the hooks and the justfile's script recipes), the workflows
-  (actionlint, and zizmor offline, dist's `release.yml` aside), the local links
-  (lychee) and the citation (if any), on x86_64 and aarch64 Linux, and every
-  system it declares evaluated.
+- `nix.yml` -- `nix fmt -- --ci` (nixfmt, then deadnix and nixf-diagnose, shfmt
+  and just's own, through treefmt: it formats, and fails if that changed a file
+  or a lint found something), then `nix flake check`: the flake's clippy,
+  rustfmt, rustdoc and test derivations built (the image too, with it), the
+  format, the shell (`just shell-check`: shellcheck and shfmt over the scripts,
+  the hooks and the justfile's script recipes), the workflows (actionlint, and
+  zizmor offline, dist's `release.yml` aside), the local links (lychee) and the
+  citation (if any), on x86_64 and aarch64 Linux, and every system it declares
+  evaluated.
 - `publish-crates.yml` -- the release's crates to crates.io (`cargo publish
   --workspace` at the tag, each version crates.io holds already passed over),
   through Trusted Publishing: no token stored with the repository. dist's
@@ -369,15 +370,16 @@ links its GitHub compare view, from Cargo.toml's `repository`.
 [rust-overlay](https://github.com/oxalica/rust-overlay), so the MSRV is written
 once) and every tool `just checks` and `just release` call; `just miri` enters
 the flake's nightly `miri` shell itself. `nix fmt` formats the Nix, the shell
-and the justfile (nixfmt, shfmt and just's own, through treefmt); `just fmt` all
-of it, the Rust, the Markdown and the TOML too. `nix flake check` builds clippy,
-rustfmt, rustdoc and the tests offline in the sandbox, and checks the format
-(`nix fmt`'s verdict), the shell and the workflows; `nix build` the binary
-(every layout but `lib`). The systems are those the flake's `nixos-unstable`
-input supports: x86_64 and aarch64 Linux, Apple silicon. The template ships its
-`flake.lock`, the nixpkgs and rust-overlay its smoke test runs on, so a project
-generated later builds against them, not whatever those branches hold by then;
-`nix flake update` moves them, and Dependabot in a monthly pull request.
+and the justfile (nixfmt, then deadnix and nixf-diagnose, shfmt and just's own,
+through treefmt); `just fmt` all of it, the Rust, the Markdown and the TOML too.
+`nix flake check` builds clippy, rustfmt, rustdoc and the tests offline in the
+sandbox, and checks the format (`nix fmt`'s verdict), the shell and the
+workflows; `nix build` the binary (every layout but `lib`). The systems are
+those the flake's `nixos-unstable` input supports: x86_64 and aarch64 Linux,
+Apple silicon. The template ships its `flake.lock`, the nixpkgs and rust-overlay
+its smoke test runs on, so a project generated later builds against them, not
+whatever those branches hold by then; `nix flake update` moves them, and
+Dependabot in a monthly pull request.
 
 With `container_image`, the flake has an `image` on Linux:
 `dockerTools.buildLayeredImage` of the binary's package -- its closure alone, no

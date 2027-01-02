@@ -9,9 +9,9 @@
 #   nix build .#tools
 #                    the tools CI runs (.github/install-tools.sh), typst-package-check aside:
 #                    nixpkgs builds none of it, so CI runs its image, at the input's tag
-#   nix fmt          the formatter: nixfmt, shfmt (as .editorconfig says), typstyle and just's
-#                    own, through treefmt; `nix fmt -- --ci` (`just nix`) formats, and fails if
-#                    that changed a file
+#   nix fmt          the formatter: nixfmt (then deadnix and nixf-diagnose), shfmt (as
+#                    .editorconfig says), typstyle and just's own, through treefmt; `nix fmt --
+#                    --ci` (`just nix`) formats, and fails if that changed a file or found a lint
 #   nix flake check  the format (the formatter's verdict), the lints (`just lint`: tinymist), the
 #                    shell (`just shell-check`: shellcheck and shfmt, the justfile's script recipes
 #                    too), the workflows (actionlint, zizmor), the local links (lychee), the tests
@@ -82,6 +82,24 @@
                   command = "nixfmt";
                   includes = [ "*.nix" ];
                 };
+                # after nixfmt (priority), on what it wrote: dead code (deadnix; -L leaves a
+                # lambda's pattern names, which a callPackage-style function takes used or not) and
+                # nixf's diagnostics (an undefined variable, an unused `with`...), each failing on a
+                # finding
+                deadnix = {
+                  command = "deadnix";
+                  options = [
+                    "--fail"
+                    "-L"
+                  ];
+                  includes = [ "*.nix" ];
+                  priority = 1;
+                };
+                nixf-diagnose = {
+                  command = "nixf-diagnose";
+                  includes = [ "*.nix" ];
+                  priority = 1;
+                };
                 shfmt = {
                   command = "shfmt";
                   options = [ "--write" ];
@@ -108,6 +126,8 @@
             };
             runtimeInputs = [
               pkgs.nixfmt
+              pkgs.deadnix
+              pkgs.nixf-diagnose
               pkgs.shfmt
               pkgs.typstyle
               pkgs.just
@@ -253,6 +273,8 @@
               pkgs.cocogitto
               pkgs.git-cliff
               pkgs.nixfmt
+              pkgs.deadnix
+              pkgs.nixf-diagnose
             ];
           };
 
