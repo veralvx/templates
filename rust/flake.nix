@@ -144,16 +144,12 @@
                   command = "nixfmt";
                   includes = [ "*.nix" ];
                 };
-                # after nixfmt (priority), on what it wrote: dead code (deadnix; -L leaves a
-                # lambda's pattern names, which a callPackage-style function takes used or not) and
-                # nixf's diagnostics (an undefined variable, an unused `with`...), each failing on a
+                # after nixfmt (priority), on what it wrote: dead code (deadnix) and nixf's
+                # diagnostics (an undefined variable, an unused `with`...), each failing on a
                 # finding
                 deadnix = {
                   command = "deadnix";
-                  options = [
-                    "--fail"
-                    "-L"
-                  ];
+                  options = [ "--fail" ];
                   includes = [ "*.nix" ];
                   priority = 1;
                 };
