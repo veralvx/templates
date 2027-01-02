@@ -218,13 +218,13 @@ nixpkgs they were taken from.
 - `checks.yml` -- the lock, ruff (lint and format), basedpyright, ty, vulture, and
   pytest with its coverage gate, on every Python `.python-versions` lists; then mutmut, once, in
   the dev shell (`just mutation`): a mutant no test kills fails it.
-- `nix.yml` -- `nix fmt -- --ci` (nixfmt, shfmt and just's own, through treefmt: it formats, and
-  fails if that changed a file), then `nix flake check`, on x86_64 Linux, aarch64 Linux and Apple
-  silicon: the tests and the types on each Python nixpkgs caches against the built packages, ruff,
-  the format, the shell (`just shell-check`: shellcheck and shfmt over the scripts, the hooks and
-  the justfile's script recipes), the workflows (actionlint and zizmor, offline), the local links
-  (lychee), dead code, the citation (if any), the pins, and the command run through its wrapper;
-  every system also evaluated.
+- `nix.yml` -- `nix fmt -- --ci` (nixfmt, then deadnix and nixf-diagnose, shfmt and just's own,
+  through treefmt: it formats, and fails if that changed a file or a lint found something), then
+  `nix flake check`, on x86_64 Linux, aarch64 Linux and Apple silicon: the tests and the types on
+  each Python nixpkgs caches against the built packages, ruff, the format, the shell
+  (`just shell-check`: shellcheck and shfmt over the scripts, the hooks and the justfile's script
+  recipes), the workflows (actionlint and zizmor, offline), the local links (lychee), dead code, the
+  citation (if any), the pins, and the command run through its wrapper; every system also evaluated.
 - `security.yml` -- pip-audit over the exported lock, daily and when the lock changes.
 - `links.yml` -- every link of the files git tracks, online (`just links`, lychee), monthly and
   on demand: a page moves or goes with nothing changed here.

@@ -485,8 +485,8 @@ flake-sync:
     if [ -n "$updated" ] && [ "$updated" != "$original" ]; then cp "$updated" "$original"; fi
     just sync
 
-# `nix fmt -- --ci` formats -- treefmt has no check-only mode -- and fails if that changed a file:
-# look at the change, then commit it. The flake's `format` check is the same verdict, on a copy.
+# `nix fmt -- --ci` formats -- treefmt has no check-only mode -- and fails if that changed a file
+# (look at the change, then commit it) or deadnix or nixf-diagnose found something. The flake's `format` check is the same verdict, on a copy.
 # The lock is never rewritten: a stale one (the inputs changed, the lock not) fails here, where
 # Nix would otherwise rewrite it unseen (`just flake-sync`).
 [doc("The flake: its formatter's verdict (`nix fmt`), every system evaluated, this one's checks built")]

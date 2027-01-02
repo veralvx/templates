@@ -188,9 +188,10 @@ of the files git tracks (lychee, offline); the tests; every `@preview/<name>:<ve
 against `typst.toml`'s version; each `typ` block of the README compiled alone, importing the bundle;
 a template package's template, as `typst init` makes it from the bundle, compiled;
 typst-package-check on the bundle; dprint; `cog check`; and last the flake: `nix fmt -- --ci`
-(nixfmt, shfmt, typstyle and just's own, through treefmt; it formats, and fails if that changed a
-file) and its checks. A compiler warning fails each compile, and a lint or a package-check warning
-fails too -- a warning on Universe is a review comment.
+(nixfmt, then deadnix and nixf-diagnose, shfmt, typstyle and just's own, through treefmt; it
+formats, and fails if that changed a file or a lint found something) and its checks. A compiler
+warning fails each compile, and a lint or a package-check warning fails too -- a warning on Universe
+is a review comment.
 
 The bundle (`just bundle`, `dist/preview/<name>/<version>`) is `git archive` of the repository, less
 what `.gitattributes` marks `export-ignore` -- the tooling, the tests, the contributors' documents

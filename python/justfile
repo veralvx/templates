@@ -339,8 +339,8 @@ shfmt-recipes:
         cat "$work/justfile" > justfile
     done <<< "$names"
 
-# `nix fmt -- --ci` formats -- treefmt has no check-only mode -- and fails if that changed a file:
-# look at the change, then commit it. The flake's `format` check is the same verdict, on a copy.
+# `nix fmt -- --ci` formats -- treefmt has no check-only mode -- and fails if that changed a file
+# (look at the change, then commit it) or deadnix or nixf-diagnose found something. The flake's `format` check is the same verdict, on a copy.
 [doc("The flake: its formatter's verdict (`nix fmt`), every system evaluated, this one's checks built")]
 nix:
     nix fmt -- --ci

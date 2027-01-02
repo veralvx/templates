@@ -2,12 +2,12 @@
 # flake.nix is that): the tools its maintainers run, and the checks that need no network.
 #
 #   nix develop      the shell: the maintainers' tools -- cargo-generate, just, jq, shellcheck,
-#                    shfmt, actionlint, zizmor, lychee, dprint, cog, git-cliff, nixfmt, Python
-#                    for render-check and sync; a project's own are its flake's (`just smoke`
-#                    runs each there)
-#   nix fmt          the formatter: nixfmt, shfmt (as .editorconfig says) and just's own, through
-#                    treefmt; `nix fmt -- --ci` (`just nix`) formats, and fails if that changed a
-#                    file
+#                    shfmt, actionlint, zizmor, lychee, dprint, cog, git-cliff, nixfmt, deadnix,
+#                    nixf-diagnose, Python for render-check and sync; a project's own are its
+#                    flake's (`just smoke` runs each there)
+#   nix fmt          the formatter: nixfmt (then deadnix and nixf-diagnose), shfmt (as
+#                    .editorconfig says) and just's own, through treefmt; `nix fmt -- --ci`
+#                    (`just nix`) formats, and fails if that changed a file or found a lint
 #   nix flake check  the format (the formatter's verdict), the shell (`just shell-check
 #                    template-shell-check`: the root's and every template's), the workflows
 #                    (`just actionlint zizmor`) and the local links (`just links --offline`),
@@ -70,6 +70,32 @@
                     "rust/flake.nix"
                   ];
                 };
+                # after nixfmt (priority), on what it wrote: dead code (deadnix; -L leaves a
+                # lambda's pattern names, which a callPackage-style function takes used or not) and
+                # nixf's diagnostics (an undefined variable, an unused `with`...), each failing on a
+                # finding
+                deadnix = {
+                  command = "deadnix";
+                  options = [
+                    "--fail"
+                    "-L"
+                  ];
+                  includes = [ "*.nix" ];
+                  excludes = [
+                    "python/flake.nix"
+                    "rust/flake.nix"
+                  ];
+                  priority = 1;
+                };
+                nixf-diagnose = {
+                  command = "nixf-diagnose";
+                  includes = [ "*.nix" ];
+                  excludes = [
+                    "python/flake.nix"
+                    "rust/flake.nix"
+                  ];
+                  priority = 1;
+                };
                 shfmt = {
                   command = "shfmt";
                   options = [ "--write" ];
@@ -90,6 +116,8 @@
             };
             runtimeInputs = [
               pkgs.nixfmt
+              pkgs.deadnix
+              pkgs.nixf-diagnose
               pkgs.shfmt
               justFmt
             ];
@@ -155,6 +183,8 @@
               pkgs.cocogitto
               pkgs.git-cliff
               pkgs.nixfmt
+              pkgs.deadnix
+              pkgs.nixf-diagnose
               # render-check's: it installs python-liquid, which nixpkgs lacks, into .venv; and
               # sync's and `just generate`'s
               pkgs.python3
